@@ -106,7 +106,49 @@ CREATE VIEW student_modules AS
 SELECT s.studentFName, s.studentLName, m.moduleCode, m.moduleLecturer
 FROM students s
 INNER JOIN modules m ON s.studentID = m.studentID;
+```
 
-## Stored Procedure: sp_GetStudentModules
-#### Returns all modules for a given student ID.
+## Procedure: `sp_GetStudentModules`
+
+Returns all modules for a given `studentID`
+
+```sql
+CREATE PROCEDURE sp_GetStudentModules
+    @StudentID INT
+AS
+BEGIN
+    SELECT
+        s.studentID,
+        s.studentFName,
+        s.studentLName,
+        m.moduleName,
+        m.moduleCode,
+        m.moduleType,
+        m.moduleLecturer
+    FROM students s
+    INNER JOIN modules m ON s.studentID = m.studentID
+    WHERE s.studentID = @StudentID;
+END;
+
+EXEC sp_GetStudentModules @StudentID = 1;
+```
+
+## Queries: `student_modules`
+
+Filter `students` taking Practical modules
+
+```sql
+SELECT
+    s.studentFName,
+    s.studentLName,
+    m.moduleName,
+    m.moduleType
+FROM students s
+INNER JOIN modules m
+    ON s.studentID = m.studentID
+WHERE m.moduleType = 'Practical';;
+```
+
+
+
 
